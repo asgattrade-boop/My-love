@@ -3,286 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fdf4f6">
-  <title>For the Love of My Life ❤️</title>
-  <style>
-    :root {
-      --ink: #4b2934;
-      --muted: #80626a;
-      --rose: #d65b79;
-      --deep-rose: #ac3d60;
-      --glass: rgba(255, 255, 255, .88);
-    }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body {
-      margin: 0;
-      overflow: hidden;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 15% 20%, rgba(255,255,255,.95) 0 8%, transparent 9%),
-        radial-gradient(circle at 85% 80%, rgba(255,220,229,.7) 0 10%, transparent 11%),
-        linear-gradient(135deg, #fffafa 0%, #fdf3f5 48%, #f8dde5 100%);
-      font-family: Georgia, "Times New Roman", serif;
-    }
-    .float-heart {
-      position: fixed;
-      z-index: 0;
-      color: rgba(214,91,121,.16);
-      font-size: 24px;
-      pointer-events: none;
-      animation: float 12s ease-in-out infinite;
-    }
-    .float-heart:nth-of-type(1) { left: 8%; top: 12%; }
-    .float-heart:nth-of-type(2) { right: 9%; top: 18%; animation-delay: -4s; }
-    .float-heart:nth-of-type(3) { left: 12%; bottom: 10%; animation-delay: -7s; }
-    .float-heart:nth-of-type(4) { right: 12%; bottom: 14%; animation-delay: -2s; }
-    .shell {
-      position: relative;
-      z-index: 1;
-      height: 100%;
-      display: grid;
-      grid-template-rows: 1fr auto;
-      align-items: center;
-      padding: 22px 16px 18px;
-    }
-    .deck {
-      width: min(760px, 100%);
-      height: min(590px, calc(100vh - 145px));
-      min-height: 460px;
-      margin: 0 auto;
-      position: relative;
-    }
-    .page {
-      position: absolute;
-      inset: 0;
-      margin: auto;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: clamp(24px, 6vw, 58px);
-      overflow-y: auto;
-      border: 1px solid rgba(214,91,121,.16);
-      border-radius: 30px;
-      background: var(--glass);
-      box-shadow: 0 28px 80px rgba(112,49,67,.14);
-      text-align: center;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateX(54px) scale(.97);
-      transition: opacity .55s ease, transform .55s cubic-bezier(.2,.75,.25,1), visibility .55s;
-    }
-    .page.active { opacity: 1; visibility: visible; transform: translateX(0) scale(1); z-index: 2; }
-    .page.exit-left { opacity: 0; transform: translateX(-54px) scale(.97); }
-    .heart-mark { color: var(--rose); font-size: 2.35rem; line-height: 1; }
-    .eyebrow {
-      margin: 10px 0 8px;
-      color: var(--rose);
-      font: 800 .72rem/1.5 system-ui, sans-serif;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-    h1 { margin: 0 0 18px; font-size: clamp(2.25rem, 8vw, 4.25rem); font-weight: 500; line-height: 1.04; }
-    h2 { margin: 0 0 20px; color: var(--deep-rose); font-size: clamp(1.65rem, 5vw, 2.35rem); font-weight: 500; }
-    p, li { font-size: clamp(1rem, 2.4vw, 1.12rem); line-height: 1.75; }
-    .lead { max-width: 580px; margin: 0 auto; color: var(--muted); }
-    .list { max-width: 560px; margin: 0 auto; padding: 0; list-style: none; text-align: left; }
-    .list li {
-      margin: 9px 0;
-      padding: 11px 16px;
-      border-radius: 14px;
-      background: rgba(255,247,248,.96);
-      transform: translateY(8px);
-      opacity: 0;
-      transition: opacity .4s ease, transform .4s ease;
-    }
-    .page.active .list li { opacity: 1; transform: translateY(0); }
-    .page.active .list li:nth-child(1) { transition-delay: .12s; }
-    .page.active .list li:nth-child(2) { transition-delay: .19s; }
-    .page.active .list li:nth-child(3) { transition-delay: .26s; }
-    .page.active .list li:nth-child(4) { transition-delay: .33s; }
-    .page.active .list li:nth-child(5) { transition-delay: .40s; }
-    .page.active .list li:nth-child(6) { transition-delay: .47s; }
-    .list li::before { content: "♥"; margin-right: 11px; color: var(--rose); }
-    .letter { max-width: 610px; margin: 0 auto; text-align: left; }
-    .letter p { margin: 7px 0; }
-    .signature { color: var(--deep-rose); font-size: 1.28rem; font-style: italic; text-align: center; }
-    .song-link {
-      align-self: center;
-      margin-top: 16px;
-      padding: 14px 23px;
-      border-radius: 999px;
-      color: #fff;
-      background: var(--rose);
-      box-shadow: 0 10px 25px rgba(214,91,121,.22);
-      font: 800 1rem system-ui, sans-serif;
-      text-decoration: none;
-      transition: transform .25s, background .25s, box-shadow .25s;
-    }
-    .song-link:hover { transform: translateY(-3px); background: var(--deep-rose); box-shadow: 0 14px 30px rgba(172,61,96,.24); }
-    .controls {
-      width: min(760px, 100%);
-      margin: 14px auto 0;
-      display: grid;
-      grid-template-columns: 116px 1fr 116px;
-      align-items: center;
-      gap: 12px;
-    }
-    .nav-button {
-      min-height: 44px;
-      border: 1px solid rgba(172,61,96,.18);
-      border-radius: 999px;
-      color: var(--deep-rose);
-      background: rgba(255,255,255,.9);
-      cursor: pointer;
-      font: 800 .9rem system-ui, sans-serif;
-      transition: transform .2s, background .2s;
-    }
-    .nav-button:hover:not(:disabled) { transform: translateY(-2px); background: #fff1f4; }
-    .nav-button:disabled { opacity: .38; cursor: not-allowed; }
-    .dots { display: flex; justify-content: center; gap: 9px; }
-    .dot {
-      width: 11px; height: 11px; padding: 0;
-      border: 0; border-radius: 50%;
-      background: #e7bdc8; cursor: pointer;
-      transition: width .3s, background .3s;
-    }
-    .dot[aria-current="step"] { width: 28px; border-radius: 999px; background: var(--rose); }
-    .page-count { margin: 8px 0 0; color: var(--muted); font: .78rem system-ui, sans-serif; text-align: center; }
-    @keyframes float { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-18px) rotate(8deg); } }
-    @media (max-width: 540px) {
-      .shell { padding: 10px 10px 12px; }
-      .deck { height: calc(100vh - 130px); min-height: 430px; }
-      .page { border-radius: 22px; }
-      .controls { grid-template-columns: 92px 1fr 92px; gap: 7px; }
-      .nav-button { font-size: .78rem; }
-      .letter p { line-height: 1.58; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-  </style>
+  <meta name="theme-color" content="#f6f0e5">
+  <meta name="description" content="A little letter, made with love.">
+  <title>My Little Envelope for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <span class="float-heart" aria-hidden="true">♥</span>
-  <span class="float-heart" aria-hidden="true">♥</span>
-  <span class="float-heart" aria-hidden="true">♥</span>
-  <span class="float-heart" aria-hidden="true">♥</span>
-
-  <main class="shell">
-    <div class="deck">
-      <section class="page active" aria-labelledby="title-1">
-        <div class="heart-mark" aria-hidden="true">♥</div>
-        <p class="eyebrow">Welcome, my favorite person</p>
-        <h1 id="title-1">This is for you</h1>
-        <p class="lead">A little corner of the world, filled with my favorite memories of you, everything I love about you, and every beautiful thought I have for our future.</p>
-      </section>
-
-      <section class="page" aria-labelledby="title-2">
-        <p class="eyebrow">Five little reasons—and so many more</p>
-        <h2 id="title-2">Things I love about you</h2>
-        <ul class="list">
-          <li>Your smile, because it has the magical ability to brighten even my hardest day.</li>
-          <li>The kindness in your heart and the care you give to the people you love.</li>
-          <li>The sound of your laugh and the happiness it brings with it.</li>
-          <li>The way you make ordinary moments feel unforgettable.</li>
-          <li>Your honesty, patience, strength, and the beautiful person you are becoming.</li>
-          <li>Simply everything about you—because you are one of a kind.</li>
-        </ul>
-      </section>
-
-      <section class="page" aria-labelledby="title-3">
-        <p class="eyebrow">The truth, written simply</p>
-        <h2 id="title-3">Why you’re the best</h2>
-        <ul class="list">
-          <li>You keep going, even when life becomes difficult or uncertain.</li>
-          <li>You carry more strength than you realize, yet remain gentle and kind.</li>
-          <li>You make people feel heard, loved, safe, and appreciated.</li>
-          <li>You bring light wherever you go, and you make my world brighter.</li>
-          <li>You are an absolute beast when it comes to studying and chasing your dreams.</li>
-          <li>Most importantly, you are always yourself—and that is more than enough.</li>
-        </ul>
-      </section>
-
-      <section class="page" aria-labelledby="title-4">
-        <p class="eyebrow">A letter from my heart</p>
-        <h2 id="title-4">My love letter to you</h2>
-        <div class="letter">
-          <p><em>My dearest,</em></p>
-          <p>With you, even ordinary moments become memories I want to keep forever. You are my favorite thought, my comfort, my happiness, and the person who makes my life feel more meaningful.</p>
-          <p>I am so proud of you—especially now, as you prepare for your important exams. You are an absolute beast, and the best of the best. You have worked hard, and I believe in you with all my heart. Walk into those exams with confidence, knowing that I am cheering for you every single moment.</p>
-          <p>I wish I could hold your hand through every challenge and celebrate with you through every victory. Until we are closer, please remember that no distance can reduce the love and respect I have for you.</p>
-          <p>In sha Allah, our dreams, our patience, and our love will bring us together soon. I dream of the day we can create beautiful memories, laugh freely, support each other, and build a future filled with peace and happiness.</p>
-          <p>I love you in every small moment, in every silence, and in every hope for tomorrow.</p>
-          <p class="signature">Forever believing in you, choosing you, and loving you. ❤️</p>
-        </div>
-      </section>
-
-      <section class="page" aria-labelledby="title-5">
-        <div class="heart-mark" aria-hidden="true">♪</div>
-        <p class="eyebrow">For every moment we share</p>
-        <h2 id="title-5">Our song</h2>
-        <p class="lead"><strong>“Ja tebia lublu”</strong><br>Close your eyes, press play, and imagine me holding you close. Every beat can be a reminder that, in sha Allah, better days and beautiful moments are waiting for us.</p>
-        <a class="song-link" href="https://www.youtube.com/results?search_query=Ja+tebia+lublu" target="_blank" rel="noopener noreferrer">Listen on YouTube ▶</a>
-      </section>
-    </div>
-
-    <nav class="controls" aria-label="Love letter pages">
-      <button class="nav-button" id="back" type="button" disabled>← Previous</button>
-      <div class="dots" aria-label="Choose a page">
-        <button class="dot" type="button" aria-label="Page 1" aria-current="step" data-page="0"></button>
-        <button class="dot" type="button" aria-label="Page 2" data-page="1"></button>
-        <button class="dot" type="button" aria-label="Page 3" data-page="2"></button>
-        <button class="dot" type="button" aria-label="Page 4" data-page="3"></button>
-        <button class="dot" type="button" aria-label="Page 5" data-page="4"></button>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#beginning" aria-label="Back to the beginning">a little letter <span>♥</span></a>
+    <div class="progress-wrap" aria-label="Story progress"><span class="progress-label">A story for you</span><span class="progress-track"><i id="progress"></i></span></div>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Play our song" aria-pressed="false"><span aria-hidden="true">♪</span><span id="sound-label">Our song</span></button>
+  </header>
+  <audio id="song" preload="none" loop></audio>
+  <main>
+    <section class="chapter opening" id="beginning" data-scene="1">
+      <div class="opening-glow" aria-hidden="true"></div>
+      <div class="opening-copy">
+        <p class="kicker">A little something, just for you</p>
+        <h1>My little envelope<br>for you, <em>my love.</em> <span class="red-heart">♥</span></h1>
+        <p class="intro">A little something from my heart to yours.</p>
       </div>
-      <button class="nav-button" id="next" type="button">Next →</button>
-    </nav>
-    <p class="page-count" id="page-count" aria-live="polite">Page 1 of 5</p>
+      <button class="envelope-button" id="open-letter" type="button" aria-label="Open your letter">
+        <span class="envelope" aria-hidden="true"><span class="envelope-back"></span><span class="letter-tease">For my favourite person,<br><em>with all my love</em></span><span class="envelope-flap"></span><span class="envelope-front"></span><span class="wax-seal">♥</span></span>
+        <span class="open-label">Open your letter <span>♥</span></span>
+      </button>
+      <p class="scroll-hint">Take your time. This is yours.</p>
+    </section>
+
+    <section class="chapter song-scene" id="our-song" data-scene="2">
+      <div class="chapter-inner split">
+        <div class="song-art" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="music-note">♪</span><span class="small-star">✦</span></div>
+        <div class="chapter-copy"><p class="kicker">02 · The song that feels like us</p><h2>One little song.<br><em>A thousand ways to say it.</em></h2><p>Different languages, different ways of saying it... but somehow, they all lead to the same feeling.</p><p class="russian" lang="ru">Я тебя люблю.</p><p class="translation">“I love you.”</p><div class="player"><button id="play-song" type="button" aria-label="Play song">▶</button><div><strong>Ya Tebya Lyublyu</strong><small id="audio-status">Our song · tap to listen</small></div><label class="volume-label" for="volume">♪</label><input id="volume" aria-label="Song volume" type="range" min="0" max="1" step="0.05" value="0.7"></div><p class="asset-note" id="asset-note">Add our song at <code>assets/ya-tebya-lyublyu.mp3</code> when you have it.</p><a class="text-link continue" href="#personality">Keep reading <span>↓</span></a></div>
+      </div>
+    </section>
+
+    <section class="chapter personality" id="personality" data-scene="3">
+      <div class="chapter-inner"><p class="kicker">03 · The person behind those messages</p><h2>There is something<br><em>about you.</em></h2><p class="section-intro">Your character is something special, haha. And I don't think I tell you that enough.</p>
+        <div class="note-grid"><p>Your mind works in a way I genuinely love.</p><p>You can be so cute and so strong at the same time.</p><p>Your mood changes sometimes make me laugh, haha. I wouldn't change that about you.</p><p>I love how you miss me when I don't text you. Don't think I don't notice that, haha.</p><p>Even the little things you do have a special place in my heart.</p><p>I don't think you realise how different and special you are to me.</p></div><p class="handwritten closing-note">There is nobody quite like you. And that's my favourite thing.</p><a class="text-link continue" href="#eyes">Next, something I notice every time <span>↓</span></a></div>
+    </section>
+
+    <section class="chapter eyes-scene" id="eyes" data-scene="4">
+      <div class="night-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="chapter-inner eyes-layout"><div class="phone" aria-label="A little reminder of your eyes"><div class="phone-speaker"></div><div class="phone-screen"><span class="eye-light eye-light-one"></span><span class="eye-light eye-light-two"></span><span class="phone-caption">my favourite view</span></div></div><div class="chapter-copy"><p class="kicker">04 · Even from here</p><h2>Can I tell you<br><em>something?</em></h2><p>I look at my phone so many times during the day, haha.</p><p>And it's not always because I'm waiting for a message.</p><p>Sometimes I just open it because your eyes are right there on my screen.</p><p>Your eyes are honestly something incredible. I could look at them for hours.</p><p>Even through a screen, they have a way of making me feel something I can't really explain.</p><p class="muted">Different countries, far too many kilometres — and somehow, you still feel close.</p><a class="text-link continue" href="#feelings">Keep going <span>↓</span></a></div></div>
+    </section>
+
+    <section class="chapter feelings" id="feelings" data-scene="5"><div class="chapter-inner narrow"><p class="kicker">05 · A small confession</p><h2>You have no idea<br>what you <em>do to me.</em></h2><div class="message-stack"><p>You make me smile like an idiot sometimes, haha.</p><p>You genuinely make me go crazy.</p><p>Sometimes my mood depends on your mood. I think you have too much power over me, haha.</p><p>I love the way you can change my entire day without even trying.</p><p>One message from you can make everything better.</p><p>And sometimes I just sit there looking at my phone, smiling for absolutely no reason.</p></div><a class="text-link continue" href="#little-things">One more thing <span>↓</span></a></div></section>
+
+    <section class="chapter scrapbook" id="little-things" data-scene="6"><div class="chapter-inner"><p class="kicker">06 · The things you might not notice</p><h2>Things you don't<br><em>even realise.</em></h2><div class="scrapbook-paper"><p>You make me feel special in a way I never really knew how to describe.</p><p>I love how you love me.</p><p>I love knowing that you can be yourself with me.</p><p>I love that you feel safe enough to show me different sides of you.</p><p>I don't want you to ever feel like you have to hide anything from me.</p><p>I admire your kindness, your heart and the way you treat the people you care about.</p><p>Sometimes I wish you could see yourself through my eyes, just for a moment.</p><p>You would understand why I think you're so incredible.</p></div><p class="handwritten closing-note">You are much more special than you realise.</p><a class="text-link continue" href="#exams">A little pep talk, my love <span>↓</span></a></div></section>
+
+    <section class="chapter sunrise" id="exams" data-scene="7"><div class="sun-disc" aria-hidden="true"></div><div class="chapter-inner narrow"><p class="kicker">07 · For tomorrow, and every challenge after</p><h2>To the girl who<br><em>never gives up.</em></h2><p>Okay, my love. Now I need you to listen to me.</p><p>Tomorrow your difficult exams begin. I know you've been studying hard, and I know how much effort you put into everything.</p><p>But I want you to remember something.</p><p class="goat">YOU ARE THE GOAT. HAHA.</p><p>I genuinely believe in you. You're an incredibly hard-working girl, and I admire how dedicated you are.</p><p>You are much stronger than you think. Even when you're tired, stressed or doubting yourself, you keep going.</p><p>Don't let fear make you forget how capable you are. Take a deep breath, trust yourself and give it your best.</p><p>I am already so proud of you, regardless of the results. I know you're going to do amazing.</p><p>You're the best, my love. Now go show those exams what you're made of.</p><p class="believe">I BELIEVE IN YOU.<br>ALWAYS. <span>♥</span></p>
+        <button class="secret-note" id="secret-note" type="button" aria-expanded="false"><span class="folded">P.S. <b>♥</b></span><span class="secret-content"><strong>A little secret, just for you</strong><br><br>P.S. I know you're probably going to say I'm exaggerating, but I'm not.<br><br>You're genuinely one of the most incredible people I've ever known. And I hope you never underestimate yourself.<br><br>Your Asgat believes in you. Always. <span>♥</span></span></button>
+        <p class="secret-hint">There's a tiny note for you tucked over here ↗</p><a class="text-link continue" href="#future">When you're ready, there's a dream I want to share <span>↓</span></a></div></section>
+
+    <section class="chapter future" id="future" data-scene="8"><div class="moon" aria-hidden="true"></div><div class="landscape" aria-hidden="true"><span class="mountain mountain-back"></span><span class="mountain mountain-front"></span><span class="horizon-light"></span></div><div class="chapter-inner narrow future-copy"><p class="kicker">08 · A little dream called us</p><h2>Somewhere ahead,<br><em>there's a life to share.</em></h2><p>Sometimes I think about how crazy it is that two people living in different countries can become so important to each other.</p><p>Right now, we have screens, messages, calls and kilometres between us. But I believe there is something beautiful waiting for us.</p><p>I can't wait to marry you, In sha Allah. I can't wait for us to go to Umrah together, to share such a beautiful and meaningful journey side by side.</p><p>I imagine us travelling around the world, discovering new places, experiencing new emotions and seeing things we've never seen before.</p><p>I want us to try new things, get lost in beautiful places, laugh at silly things and enjoy every little moment together.</p><p>I want to discover the world with you, but more than anything, I want to enjoy life with you. From the biggest adventures to the simplest days at home, I want it all with you.</p><p>One day, I won't have to look at your eyes through my phone. One day, I'll be able to hold your hand, wake up next to you and experience all those ordinary little moments together.</p><p>I want us to grow together, support each other and build a beautiful life.</p><p>And one day, when we look back at everything we've experienced together, I hope we smile knowing that we built the life we once dreamed about.</p><p>In sha Allah, a beautiful marriage, a lifetime of adventures and endless happiness together.</p><p class="future-ending">MY FAVOURITE ADVENTURE<br>WILL ALWAYS BE YOU. <span>♥</span></p><a class="text-link continue" href="#reassurance">A quiet little reminder <span>↓</span></a></div></section>
+
+    <section class="chapter reassurance" id="reassurance" data-scene="9"><div class="chapter-inner letter-layout"><p class="kicker">09 · Keep this somewhere close</p><article class="letter-sheet"><p class="letter-to">If you ever forget,</p><p>If one day you doubt yourself, I hope you remember how much I believe in you.</p><p>If you ever feel tired, I hope you remember that you don't have to be strong every second.</p><p>If you ever feel insecure, I hope you remember how incredible I think you are.</p><p>And if you ever wonder whether you are special to me...</p><p class="letter-emphasis">Trust me, you are.</p><p>I don't love some imaginary perfect version of you.</p><p>I love you as you are. With your personality, your moods, your little habits, your strengths and everything that makes you who you are.</p><p class="letter-emphasis">That's the person I want.</p></article><a class="text-link continue" href="#last-letter">One last letter <span>↓</span></a></div></section>
+
+    <section class="chapter ending" id="last-letter" data-scene="10"><div class="chapter-inner final-inner"><p class="kicker">10 · From me, with all my heart</p><div class="final-envelope" aria-hidden="true"><span>♥</span></div><article class="final-letter"><p>I don't think I could ever fit everything I feel into one website, one letter or even a thousand messages.</p><p>But I wanted to make this little world for you, so you could see just a little of what you mean to me.</p><p>Thank you for being you.</p><p>Thank you for making me feel so special.</p><p>Thank you for being part of my life.</p><p>And thank you for giving me someone so wonderful to look forward to.</p><p>I love you more than I know how to explain.</p><p>In sha Allah, this is only the beginning of our story.</p><p class="signature">With all my love,<br><span id="signature">Your Asgat ♥</span></p></article><button class="replay" id="replay" type="button">Read our story again <span>↺</span></button></div></section>
   </main>
-
-  <script>
-    (() => {
-      const pages = [...document.querySelectorAll('.page')];
-      const dots = [...document.querySelectorAll('.dot')];
-      const back = document.getElementById('back');
-      const next = document.getElementById('next');
-      const count = document.getElementById('page-count');
-      let current = 0;
-
-      function showPage(index) {
-        if (index < 0 || index >= pages.length) return;
-        const old = current;
-        if (index !== old) {
-          pages[old].classList.remove('active');
-          pages[old].classList.add('exit-left');
-          setTimeout(() => pages[old].classList.remove('exit-left'), 550);
-        }
-        current = index;
-        pages[current].classList.add('active');
-        dots.forEach((dot, i) => i === current
-          ? dot.setAttribute('aria-current', 'step')
-          : dot.removeAttribute('aria-current'));
-        back.disabled = current === 0;
-        next.disabled = current === pages.length - 1;
-        count.textContent = `Page ${current + 1} of ${pages.length}`;
-      }
-
-      back.addEventListener('click', () => showPage(current - 1));
-      next.addEventListener('click', () => showPage(current + 1));
-      dots.forEvent(dot => dot.addEventListener('click', () => showPage(Number(dot.dataset.page))));
-      document.addEventListener('keydown', event => {
-        if (event.key === 'ArrowRight') showPage(current + 1);
-        if (event.key === 'ArrowLeft') showPage(current - 1);
-      });
-      let touchStart = 0;
-      document.addEventListener('touchstart', event => { touchStart = event.changedTouches[0].screenX; }, {passive:true});
-      document.addEventListener('touchend', event => {
-        const distance = event.changedTouches[0].screenX - touchStart;
-        if (distance < -45) showPage(current + 1);
-        if (distance > 45) showPage(current - 1);
-      }, {passive:true});
-    })();
-  </script>
+  <footer><span>Made for you, with love.</span><span>Take all the time you need. ♥</span></footer>
 </body>
 </html>
