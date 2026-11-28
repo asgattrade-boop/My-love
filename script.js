@@ -1,55 +1,40 @@
 (() => {
   'use strict';
 
-  // Replace this candidate with the YouTube video ID for your exact recording if needed.
+  // Replace this candidate video ID if it is not the correct recording; no other code needs changing.
   const YOUTUBE_VIDEO_ID = '3r1KUgXCSyA';
-  const scenes = [
-    {
-      title: 'My love,', subtitle: 'A few things I wanted you to know', theme: 'main', pages: [
-        `<p>I still think it is a little funny how unexpectedly important you became to me. Somewhere between our conversations and all the little things you share, you became someone I genuinely look forward to hearing from.</p><p>When your name appears on my phone, an ordinary day suddenly feels different. You make me smile like an idiot at the screen, and I never really want to hide that from you.</p>`,
-        `<p>You make me feel special in a way I appreciate more than I probably say. I love the way you love me, and how easy it feels to be myself with you. I do not have to perform or pretend to be someone else. With you, I can just be Asgat.</p><p>I love your personality and your heart: the way you think, the way you care, and all the small details that make a conversation with you feel like <em>our</em> conversation.</p>`,
-        `<p>I do not expect you to be perfect. I do not want some impossible version of you; I want to keep getting to know the real you. I want to understand you better, support you when things feel heavy, and keep learning how to love each other well.</p><p>Thank you for becoming such a lovely part of my days. I am really glad it is you.</p><p class="signature">Your Asgat ❤️</p>`
-      ]
-    },
-    {
-      title: 'Those eyes of yours', subtitle: 'A little note about my favourite view', theme: 'eyes', pages: [
-        `<p>I catch myself looking at my phone just because your eyes are there. It is such a small thing, but somehow I can be having a completely normal day and then find myself opening your picture just to look at them again.</p><p>We are in different countries, and we have not met in person yet. I know that. Still, your eyes have become one of my favourite things to see.</p>`,
-        `<p>Distance is strange like that. An entire country sits between us, and yet your eyes are right there on my screen, making me feel a little closer to you.</p><p>So if you ever wonder why I am looking at my phone and smiling for no obvious reason… well, now you know.</p><p class="signature">Still looking, with love ❤️</p>`
-      ]
-    },
-    {
-      title: 'All the little things', subtitle: 'The very you-shaped things', theme: 'personality', pages: [
-        `<p>You can be ridiculously cute, and then two seconds later remind me just how strong you are. You have such a kind soul, but you are also determined in a way I really admire. Once something matters to you, you do not just give up on it.</p><p>And your moods have their own little weather system. I love that too. I like getting to know every version of you, not just the easy, cheerful moments.</p>`,
-        `<p>Also, I notice when you miss me if I do not text. I am not saying I take advantage of that… I am just saying it is very sweet, and it makes me feel wanted.</p><p>All these little things—your softness, your strength, your funny moods, your caring heart—are not separate reasons on a checklist. They are just <em>you</em>, and that is why I love them.</p><p class="signature">Your biggest fan (and occasional tease)</p>`
-      ]
-    },
-    {
-      title: 'For your exam days', subtitle: 'A reminder to keep close', theme: 'exams', pages: [
-        `<p class="letter-kicker">A note for the hard days</p><p><strong>YOU ARE THE GOAT.</strong> I know these exams are difficult, and I know how hard you work. But please remember: you are stronger than you think, and you have already put so much into getting ready.</p><p>Trust yourself. Take one question at a time, breathe, and do the best you can with the question in front of you. You do not have to solve the whole future in one sitting.</p>`,
-        `<p>I believe in you—not because everything has to go perfectly, but because I know the effort and determination you bring. And whatever the results say, I will still be proud of you. Your worth is not a score.</p><p>Tap the tiny star in the corner when you need one more reminder.</p><p class="signature">I'm in your corner, always ❤️</p>`
-      ], note: 'You do not have to be fearless. Just take the next question, then the next breath. I believe in you. ✨'
-    },
-    {
-      title: 'Our song', subtitle: 'One song, so many ways to say it', theme: 'song', pages: [
-        `<p>“Я тебя люблю” — three little words that somehow travel so well. I love that this song says “I love you” in different languages, as if one way of saying it could never quite be enough.</p><p>When it plays, I think of us: two people in different places, sharing a song and finding our own meaning in it. Press play whenever you want a little reminder that I am thinking of you.</p><p class="signature">This one's ours ♫</p>`
-      ], music: true
-    },
-    {
-      title: 'The life I hope for', subtitle: 'Not just the big adventures', theme: 'future', pages: [
-        `<p>In sha Allah, I hope I get to marry you one day. I imagine us going to Umrah together, travelling around the world, discovering places neither of us has seen, and collecting new emotions and adventures as we go.</p><p>I can picture us getting lost somewhere, trying to work out where we are, and turning it into a story we will laugh about later. I hope we get to see a lot of the world side by side.</p>`,
-        `<p>But I do not only dream about the big things. I dream about an ordinary morning, having breakfast together, talking about nothing urgent, and making a home that feels like ours.</p><p>The adventures sound amazing. So does simply building a life with you, one everyday moment at a time. In sha Allah, we will keep moving toward it together.</p><p class="signature">One day at a time, with you ❤️</p>`
-      ]
-    },
-    {
-      title: 'One last little letter', subtitle: 'And the promise I want to keep', theme: 'final', pages: [
-        `<p>I cannot promise that every day will be easy, or that I will always know exactly what to say. I can promise that I want to keep showing up: to listen properly, be patient, and try to understand you instead of assuming I already do.</p><p>I want to treat what we have with care. To make room for your feelings, to be honest with mine, and to keep learning what makes you feel supported and loved.</p>`,
-        `<p>When something is difficult, I do not want us to turn against each other. I want us to remember that it is <em>us</em> facing the hard moment together—talking it through, giving each other grace, and finding our way forward as a team.</p><p>Thank you for letting me care about you this much. I am choosing to keep being here, with an open heart and a lot of love for the person you are.</p><p class="signature">Your Asgat ❤️</p>`
-      ]
-    }
+  const letters = [
+    { title: 'My love,', subtitle: 'The letter I most wanted you to read', theme: 'main', pages: [
+      `<p>I honestly don't even know where to start. Sometimes I think about how someone who is so far away can become such an important part of my everyday life. Somehow, you did.</p><p>You have become one of the first things I think about when I wake up and one of the last things on my mind before I sleep. I find myself checking my phone, hoping to see your name, and smiling like an idiot when I do.</p><p>I love talking to you. I love hearing about your day, the little things that happen to you, your thoughts, your stories, even the random conversations that have absolutely no purpose. Somehow, they become my favourite part of the day.</p><p>You make ordinary moments feel special without even trying.</p>`,
+      `<p>One of the things I love most is the way you make me feel.</p><p>With you, I don't feel like I have to pretend to be someone else. I can be myself, joke around, be serious, talk about nonsense, or tell you what's on my mind.</p><p>I love the way you care, the way you show your love and the way you make me feel that I matter to you.</p><p>I love your personality, your kindness, your strength and even those little moments when your mood changes. I wouldn't want you to be someone else. I like you exactly as you are.</p><p>I know neither of us is perfect. We will have difficult days, misunderstandings and moments when things aren't easy. But I want to keep understanding you, learning about you and growing together.</p>`,
+      `<p>Sometimes the distance feels strange. I wish I could simply be there, share an ordinary day with you and experience all those little things that we can only imagine right now.</p><p>But even with all those kilometres between us, you have become someone incredibly close to my heart.</p><p>I don't know exactly what every day of our future will look like, but I know I want to discover it with you.</p><p>Thank you for being in my life, for making me smile, for caring about me and for being the person you are.</p><p>I hope this little gift makes you smile, because you deserve to feel special too.</p><p>I love you, my girl.</p><p class="signature">Your Asgat ❤️</p>`
+    ]},
+    { title: 'Her eyes', subtitle: 'My favourite view, from here', theme: 'eyes', pages: [
+      `<p>I often find myself looking at my phone because your eyes are there. I open a picture, pause for a second, and somehow end up smiling at a screen again.</p><p>We live in different countries, and we have not met in person yet. I won't pretend we have shared memories we haven't had. But even from here, your eyes have become one of my favourite things to look at.</p>`,
+      `<p class="quote">An entire country between us, and still somehow my favourite view fits in my hand.</p><p>Distance is such a strange thing. You can be far away and still feel close in one small moment on my phone. I hope one day I can tell you just how lovely your eyes are without a screen between us.</p><p class="signature">A little love from far away ❤️</p>`
+    ]},
+    { title: 'All the little things', subtitle: 'The very you-shaped things', theme: 'personality', pages: [
+      `<p>You can be so cute that I have to stop myself from teasing you about it, and then you show that strong, determined side of yours that reminds me not to underestimate you.</p><p>Your kind soul is one of my favourite things. You care deeply, and when you decide something matters, you keep going. I admire that more than I probably tell you.</p>`,
+      `<p>And your moods have their own little weather system. I love getting to know every version of you, not just the cheerful moments. I even notice when you miss me if I don't text. It is very sweet, and yes, I notice.</p><p>These things aren't a checklist of compliments. They're all the little details that make you <em>you</em>—and I wouldn't trade them for anything.</p><p class="signature">Your biggest fan (and occasional tease)</p>`
+    ]},
+    { title: 'For your exam days', subtitle: 'Open when the work feels heavy', theme: 'exams', note: 'You do not have to be fearless. Take the next question, then the next breath. I believe in you, and I am proud of you already. ✨', pages: [
+      `<p class="shout">YOU ARE THE GOAT.</p><p>I know these exams are difficult, and I know how hard you work. You are stronger than you think, even on the days when you feel tired or unsure.</p><p>I believe in you. Trust what you have learned, take things one question at a time, and give yourself permission to breathe between them. You don't have to solve everything at once.</p>`,
+      `<p>Do your best, not somebody else's idea of perfect. Whatever the results are, I will be proud of you—not just for a score, but for the effort and courage you bring to this.</p><p>Tap the little star if you need a quiet reminder from me.</p><p class="signature">I'm in your corner ❤️</p>`
+    ]},
+    { title: 'Our song', subtitle: 'One song, so many ways to say it', theme: 'song', music: true, pages: [
+      `<p class="quote">Я тебя люблю</p><p>“I love you”—said in different languages, carried by one song. That is what makes this feel like ours: the same feeling finding so many ways to reach across the distance.</p><p>Press play when you want a little reminder of me. The music will stay with us while you explore the rest of these letters.</p><p class="signature">This one's ours ♫</p>`
+    ]},
+    { title: 'The life I hope for', subtitle: 'The big adventures and the ordinary days', theme: 'future', pages: [
+      `<p>In sha Allah, I hope I get to marry you one day. I imagine us going to Umrah together, travelling around the world, discovering places we have never seen, and finding ourselves in new adventures—and maybe getting a little lost somewhere along the way.</p><p>I want to share new places and new emotions with you, and make stories that belong to both of us.</p>`,
+      `<p>But I don't only dream about the big adventures. I dream about ordinary days with you, too: having breakfast together, talking about the little things, making plans and building a life that feels like ours.</p><p>The world can wait sometimes. A quiet morning with you sounds like its own kind of dream. In sha Allah, we'll keep moving toward all of it together.</p><p class="signature">One day at a time, with you ❤️</p>`
+    ]},
+    { title: 'One last little letter', subtitle: 'The promise I want to keep', theme: 'final', pages: [
+      `<p>I want to keep showing up for you—not only when everything is easy, but in the ordinary moments that make a relationship real. I want to listen properly, be patient, and understand before I try to answer.</p><p>I want to keep learning what makes you feel cared for, and to treat what we have with tenderness. Not because either of us will always get it right, but because you and this relationship matter to me.</p>`,
+      `<p>When hard moments come, I want us to face them as a team. Not you against me, or me against you—both of us beside each other, talking honestly and finding a way through with care.</p><p>Thank you for letting me be part of your life. I will keep choosing kindness, listening and the chance to understand you a little better.</p><p class="signature">Your Asgat ❤️</p>`
+    ]}
   ];
 
   const stage = document.getElementById('stage');
-  const room = document.getElementById('room');
   const backButton = document.getElementById('backButton');
   const progress = document.getElementById('progress');
   const progressLabel = document.getElementById('progressLabel');
@@ -57,211 +42,100 @@
   const musicDock = document.getElementById('musicDock');
   const musicToggle = document.getElementById('musicToggle');
   const playerWell = document.getElementById('playerWell');
-  let sceneIndex = 0;
-  let pageIndex = 0;
-  let phase = 'closed';
-  let isPlaying = false;
-  let playerCreated = false;
-  let noteOpen = false;
-  let transitionTimer;
+  let letterIndex = 0, pageIndex = 0, state = 'envelope', noteOpen = false;
+  let transitioning = false, playerCreated = false, playing = false, transitionTimer = 0, pageTimer = 0;
 
-  function makeStars() {
-    const holder = document.getElementById('stars');
-    for (let i = 0; i < 38; i += 1) {
-      const star = document.createElement('i');
-      star.className = 'star';
-      star.style.left = `${(i * 47 + 13) % 100}%`;
-      star.style.top = `${(i * 71 + 9) % 100}%`;
-      star.style.setProperty('--delay', `${(i % 9) * -0.7}s`);
-      star.style.setProperty('--duration', `${3 + (i % 5)}s`);
-      holder.appendChild(star);
-    }
-  }
-
-  function haptic() {
-    if ('vibrate' in navigator) navigator.vibrate(12);
-  }
-
+  function haptic() { try { if (navigator.vibrate) navigator.vibrate(12); } catch (_) {} }
   function updateHeader() {
-    const current = Math.min(sceneIndex + 1, scenes.length);
-    progressLabel.innerHTML = `${String(current).padStart(2, '0')} <i>/</i> ${String(scenes.length).padStart(2, '0')}`;
-    progress.setAttribute('aria-label', `Letter ${current} of ${scenes.length}`);
-    progressFill.style.width = `${(current / scenes.length) * 100}%`;
-    backButton.hidden = sceneIndex === 0 || phase === 'final';
+    const n = Math.min(letterIndex + 1, letters.length);
+    progressLabel.innerHTML = `${String(n).padStart(2, '0')} <i>/</i> ${String(letters.length).padStart(2, '0')}`;
+    progress.setAttribute('aria-label', `Letter ${n} of ${letters.length}`);
+    progressFill.style.width = `${100 * n / letters.length}%`;
+    backButton.hidden = letterIndex === 0 || state === 'final';
   }
-
-  function updateMusicDock() {
-    musicDock.hidden = !playerCreated;
-    musicToggle.classList.toggle('paused', !isPlaying);
-    musicToggle.innerHTML = isPlaying ? '♫ <span>Our song is playing</span>' : '♫ <span>Play our song</span>';
-    musicToggle.setAttribute('aria-label', isPlaying ? 'Pause our song' : 'Resume our song');
-    musicToggle.title = isPlaying ? 'Pause our song' : 'Resume our song';
+  function makeStars() {
+    const box = document.getElementById('stars');
+    for (let i = 0; i < 36; i++) { const star = document.createElement('i'); star.className = 'star'; star.style.left = `${(i * 47 + 13) % 100}%`; star.style.top = `${(i * 71 + 9) % 100}%`; star.style.setProperty('--delay', `${(i % 9) * -0.7}s`); star.style.setProperty('--duration', `${3 + i % 5}s`); box.appendChild(star); }
   }
-
-  function enterScene(index) {
-    window.clearTimeout(transitionTimer);
-    sceneIndex = Math.max(0, Math.min(index, scenes.length - 1));
-    pageIndex = 0;
-    phase = 'closed';
-    noteOpen = false;
-    room.dataset.scene = String(sceneIndex);
-    updateHeader();
-    renderEnvelope();
-  }
-
+  function scene(theme) { stage.replaceChildren(); const node = document.createElement('article'); node.className = `scene scene-${theme}`; stage.appendChild(node); return node; }
   function renderEnvelope() {
-    const item = scenes[sceneIndex];
-    const songClass = item.theme === 'song' ? ' scene-song' : '';
-    stage.innerHTML = `
-      <article class="scene scene-${item.theme}${songClass}" aria-label="${item.title} letter">
-        <p class="intro">${item.subtitle}</p>
-        <div class="object-wrap" id="objectWrap">
-          <div class="envelope" aria-hidden="true"><div class="flap"></div><div class="letter-slip"></div></div>
-          <button class="seal" id="sealButton" type="button" aria-label="Break the seal to open this letter">${item.theme === 'song' ? '' : '♥'}</button>
-          <span class="seal-label">${item.theme === 'song' ? 'A melody for you' : 'Open with love'}</span>
-          <div class="envelope-heading">${item.title}</div>
-          <p class="envelope-hint" id="envelopeHint">Tap the seal to open</p>
-          <button class="action-button open-action" id="openAction" type="button" hidden>Take out your letter <span aria-hidden="true">→</span></button>
-        </div>
-      </article>`;
-    document.getElementById('sealButton').addEventListener('click', openSeal);
-    updateHeader();
+    state = 'envelope'; noteOpen = false; updateHeader(); const item = letters[letterIndex]; const article = scene(item.theme);
+    article.innerHTML = `<p class="scene-kicker">${item.subtitle}</p><h1 class="scene-title">${item.title}</h1><div class="envelope-wrap" id="envelopeWrap"><div class="envelope"><div class="letter-in-envelope">For you</div><div class="flap"></div></div><span class="tactile-note" aria-hidden="true">with love</span><button class="seal" id="seal" type="button" aria-label="Break the wax seal and open your letter"></button><p class="envelope-hint" id="envelopeHint">Tap the seal to open your letter</p></div>`;
+    document.getElementById('seal').addEventListener('click', openEnvelope);
   }
-
-  function openSeal() {
-    if (phase !== 'closed') return;
-    phase = 'opening';
-    haptic();
-    const object = document.getElementById('objectWrap');
-    object.classList.add('opened');
-    document.getElementById('envelopeHint').textContent = 'A little something, just for you…';
+  function openEnvelope() {
+    if (transitioning || state !== 'envelope') return;
+    transitioning = true; state = 'opening'; haptic(); const wrap = document.getElementById('envelopeWrap');
+    if (!wrap) { transitioning = false; state = 'reading'; renderLetter(); return; }
+    wrap.classList.add('opened');
     transitionTimer = window.setTimeout(() => {
-      object.classList.add('extracted');
-      transitionTimer = window.setTimeout(() => {
-        phase = 'ready';
-        const hint = document.getElementById('envelopeHint');
-        if (hint) hint.hidden = true;
-        const action = document.getElementById('openAction');
-        if (action) {
-          action.hidden = false;
-          action.addEventListener('click', () => {
-            haptic();
-            phase = 'reading';
-            pageIndex = 0;
-            renderLetter();
-          }, { once: true });
-        }
-      }, 640);
-    }, 730);
+      if (!wrap.isConnected) { transitioning = false; return; }
+      wrap.classList.add('extracted');
+      transitionTimer = window.setTimeout(() => { transitioning = false; pageIndex = 0; state = 'reading'; renderLetter(); }, 900);
+    }, 650);
   }
-
+  function fitPaper() {
+    const paper = document.getElementById('paper'); const inner = paper?.querySelector('.paper-inner'); const copy = paper?.querySelector('.paper-copy');
+    if (!paper || !inner || !copy) return;
+    const small = matchMedia('(max-width: 600px)').matches;
+    let size = parseFloat(getComputedStyle(copy).fontSize); let line = parseFloat(getComputedStyle(copy).lineHeight);
+    const minimum = small ? 11.5 : 12;
+    for (let n = 0; n < 24 && inner.scrollHeight > inner.clientHeight + 1 && size > minimum; n++) {
+      size = Math.max(minimum, size - .35); line = Math.max(size * 1.32, line - .45);
+      copy.style.fontSize = `${size}px`; copy.style.lineHeight = `${line}px`;
+    }
+  }
   function renderLetter() {
-    const item = scenes[sceneIndex];
-    const lastPage = pageIndex === item.pages.length - 1;
-    const isLastScene = sceneIndex === scenes.length - 1;
-    const finishText = isLastScene ? 'Close the letters ♥' : 'Finish & continue →';
-    const noteMarkup = item.note ? `<button class="note-toggle" id="noteToggle" type="button" aria-expanded="${noteOpen}">✧ a tiny star</button><aside class="hidden-note" id="hiddenNote" ${noteOpen ? '' : 'hidden'}><button class="note-close" id="noteClose" type="button" aria-label="Close the hidden note">×</button><p><span class="note-spark">✦</span> ${item.note}</p></aside>` : '';
-    const songMarkup = item.music ? `<div class="song-controls"><button class="action-button" id="songPlay" type="button">${isPlaying ? 'Pause our song ♫' : 'Play our song ♫'}</button></div>` : '';
-    stage.innerHTML = `
-      <article class="scene scene-${item.theme}" aria-label="${item.title}, page ${pageIndex + 1} of ${item.pages.length}">
-        <div class="letter-layout${lastPage ? ' has-finish' : ''}">
-          <section class="paper" id="paper" aria-live="polite">
-            <span class="page-ornament" aria-hidden="true">${item.theme === 'song' ? '♫' : '✦'}</span>
-            <div class="paper-inner" id="paperInner">
-              <p class="letter-kicker">${item.subtitle}</p>
-              <h1>${pageIndex === 0 ? item.title : '…'}</h1>
-              <div class="paper-copy">${item.pages[pageIndex]}</div>
-            </div>
-            <span class="page-number">${String(pageIndex + 1).padStart(2, '0')}</span>
-            ${noteMarkup}
-          </section>
-          <nav class="letter-controls" aria-label="Letter pages">
-            <button class="page-button" id="previousPage" type="button" aria-label="Previous page" ${pageIndex === 0 ? 'disabled' : ''}>‹</button>
-            <span class="page-count">${pageIndex + 1} / ${item.pages.length}</span>
-            <button class="page-button" id="nextPage" type="button" aria-label="Next page" ${lastPage ? 'disabled' : ''}>›</button>
-          </nav>
-          <button class="action-button letter-finish" id="finishLetter" type="button" ${lastPage ? '' : 'hidden'}>${finishText}</button>
-        </div>
-        ${songMarkup}
-      </article>`;
-    document.getElementById('previousPage').addEventListener('click', () => turnPage(-1));
+    const item = letters[letterIndex];
+    if (!item || !item.pages || !item.pages[pageIndex]) { renderEnvelope(); return; }
+    state = 'reading'; updateHeader(); const article = scene(item.theme); const last = pageIndex === item.pages.length - 1;
+    const note = item.note ? `<button class="note-toggle" id="noteToggle" type="button" aria-expanded="${noteOpen}">✧ a tiny star</button><aside class="hidden-note" id="hiddenNote" ${noteOpen ? '' : 'hidden'}><button class="note-close" id="noteClose" type="button" aria-label="Close hidden note">×</button><p>✦ ${item.note}</p></aside>` : '';
+    article.innerHTML = `<div class="letter-layout"><section class="paper" id="paper" aria-label="${item.title}, page ${pageIndex + 1}"><span class="paper-decoration" aria-hidden="true">${item.music ? '♫' : '✦'}</span>${item.music ? `<div class="song-button-row"><button class="action song-button" id="songButton" type="button">${playing ? 'Pause song ♫' : 'Play our song ♫'}</button></div>` : ''}<div class="paper-inner"><p class="paper-kicker">${item.subtitle}</p>${pageIndex === 0 ? `<h1>${item.title}</h1>` : ''}<div class="paper-copy">${item.pages[pageIndex]}</div></div><span class="page-number">${String(pageIndex + 1).padStart(2, '0')}</span>${note}</section><nav class="letter-controls" aria-label="Pages of this letter"><button class="page-button" id="prevPage" type="button" aria-label="Previous page" ${pageIndex === 0 ? 'disabled' : ''}>‹</button><span class="page-count">${pageIndex + 1} / ${item.pages.length}</span><button class="page-button" id="nextPage" type="button" aria-label="Next page" ${last ? 'disabled' : ''}>›</button></nav>${last ? `<button class="action finish-button" id="finishLetter" type="button">${letterIndex === letters.length - 1 ? 'Close the letters ♥' : 'Continue to the next letter →'}</button>` : ''}</div>`;
+    fitPaper();
+    document.getElementById('prevPage').addEventListener('click', () => turnPage(-1));
     document.getElementById('nextPage').addEventListener('click', () => turnPage(1));
-    document.getElementById('finishLetter').addEventListener('click', finishLetter);
-    const playButton = document.getElementById('songPlay');
-    if (playButton) playButton.addEventListener('click', toggleMusic);
-    const noteButton = document.getElementById('noteToggle');
-    if (noteButton) noteButton.addEventListener('click', () => { noteOpen = true; renderLetter(); document.getElementById('noteClose').focus(); });
-    const noteClose = document.getElementById('noteClose');
-    if (noteClose) noteClose.addEventListener('click', () => { noteOpen = false; renderLetter(); document.getElementById('noteToggle').focus(); });
-    updateHeader();
+    document.getElementById('finishLetter')?.addEventListener('click', finishLetter);
+    document.getElementById('songButton')?.addEventListener('click', toggleMusic);
+    document.getElementById('noteToggle')?.addEventListener('click', () => { noteOpen = true; renderLetter(); document.getElementById('noteClose')?.focus(); });
+    document.getElementById('noteClose')?.addEventListener('click', () => { noteOpen = false; renderLetter(); document.getElementById('noteToggle')?.focus(); });
   }
-
   function turnPage(direction) {
-    const item = scenes[sceneIndex];
-    const target = pageIndex + direction;
-    if (target < 0 || target >= item.pages.length) return;
-    if (noteOpen) { noteOpen = false; }
-    const paper = document.getElementById('paper');
-    if (!paper) return;
-    haptic();
+    const item = letters[letterIndex], target = pageIndex + direction;
+    if (transitioning || !item || target < 0 || target >= item.pages.length) return;
+    transitioning = true; noteOpen = false; haptic(); const paper = document.getElementById('paper');
+    if (!paper) { pageIndex = target; transitioning = false; renderLetter(); return; }
     paper.classList.add(direction > 0 ? 'turn-forward' : 'turn-back');
-    window.setTimeout(() => {
-      pageIndex = target;
-      renderLetter();
-    }, 260);
+    pageTimer = window.setTimeout(() => { pageIndex = target; transitioning = false; renderLetter(); }, 320);
   }
-
   function finishLetter() {
-    haptic();
-    if (sceneIndex < scenes.length - 1) {
-      enterScene(sceneIndex + 1);
-    } else {
-      phase = 'final';
-      renderFinal();
-    }
+    if (transitioning) return; haptic();
+    if (letterIndex < letters.length - 1) { letterIndex++; pageIndex = 0; renderEnvelope(); }
+    else { state = 'final'; renderFinal(); }
   }
-
   function renderFinal() {
-    updateHeader();
-    stage.innerHTML = `<section class="scene scene-final"><div class="final-card"><div class="final-stack" aria-hidden="true"><div class="stack-paper"></div><div class="stack-paper"></div><div class="stack-top">♥</div></div><p class="letter-kicker">A little collection, all yours</p><h1>Until the next letter</h1><p>Thank you for opening every little piece of my heart. Keep this close for a day when you need a reminder that someone, somewhere, is thinking of you with so much love.</p><button class="action-button" id="restartButton" type="button">Read them again ↺</button></div></section>`;
-    document.getElementById('restartButton').addEventListener('click', () => enterScene(0));
+    state = 'final'; updateHeader(); const article = scene('final');
+    article.innerHTML = `<div class="final-card"><div class="letter-stack" aria-hidden="true"><div class="stack-sheet"></div><div class="stack-cover">♥</div></div><p class="paper-kicker">A little collection, all yours</p><h1>Until the next letter</h1><p>Thank you for opening every little piece of my heart. Keep this close for a day when you need a reminder that someone, somewhere, is thinking of you with so much love.</p><button class="action" id="restart" type="button">Read them again ↺</button></div>`;
+    document.getElementById('restart').addEventListener('click', () => { letterIndex = 0; pageIndex = 0; renderEnvelope(); });
   }
-
+  function updateMusic() {
+    musicDock.hidden = !playerCreated; musicToggle.classList.toggle('paused', !playing);
+    musicToggle.innerHTML = `♫ <span>${playing ? 'Our song is playing' : 'Play our song'}</span>`;
+    musicToggle.setAttribute('aria-label', playing ? 'Pause our song' : 'Resume our song');
+    const button = document.getElementById('songButton'); if (button) button.textContent = playing ? 'Pause song ♫' : 'Play our song ♫';
+  }
   function createPlayer() {
-    if (playerCreated) return;
-    playerCreated = true;
-    const frame = document.createElement('iframe');
-    frame.title = 'Our song on YouTube';
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    if (playerCreated) return; playerCreated = true; playing = true;
+    const frame = document.createElement('iframe'); frame.title = 'Our song on YouTube'; frame.allow = 'autoplay; encrypted-media; picture-in-picture'; frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(YOUTUBE_VIDEO_ID)}?autoplay=1&controls=1&enablejsapi=1&playsinline=1&rel=0`;
-    playerWell.appendChild(frame);
-    isPlaying = true;
-    updateMusicDock();
+    playerWell.appendChild(frame); updateMusic();
   }
-
-  function sendPlayerCommand(command) {
-    const frame = playerWell.querySelector('iframe');
-    if (!frame || !frame.contentWindow) return;
-    frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: command, args: [] }), '*');
-  }
-
   function toggleMusic() {
-    if (!playerCreated) {
-      createPlayer();
-    } else {
-      isPlaying = !isPlaying;
-      sendPlayerCommand(isPlaying ? 'playVideo' : 'pauseVideo');
-      updateMusicDock();
-    }
-    const songButton = document.getElementById('songPlay');
-    if (songButton) songButton.textContent = isPlaying ? 'Pause our song ♫' : 'Play our song ♫';
+    if (!playerCreated) createPlayer();
+    else { playing = !playing; const frame = playerWell.querySelector('iframe'); if (frame?.contentWindow) frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: playing ? 'playVideo' : 'pauseVideo', args: [] }), '*'); updateMusic(); }
   }
-
-  backButton.addEventListener('click', () => {
-    if (sceneIndex > 0) enterScene(sceneIndex - 1);
-  });
+  backButton.addEventListener('click', () => { if (letterIndex > 0 && !transitioning) { letterIndex--; pageIndex = 0; renderEnvelope(); } });
   musicToggle.addEventListener('click', toggleMusic);
-  makeStars();
-  enterScene(0);
+  document.addEventListener('keydown', event => { if (event.key === 'ArrowRight' && state === 'reading') turnPage(1); if (event.key === 'ArrowLeft' && state === 'reading') turnPage(-1); if (event.key === 'Escape' && noteOpen) { noteOpen = false; renderLetter(); } });
+  window.addEventListener('resize', () => { if (state === 'reading') fitPaper(); });
+  makeStars(); renderEnvelope();
 })();

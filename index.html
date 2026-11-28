@@ -6,28 +6,26 @@
   <meta name="theme-color" content="#190d13">
   <meta name="description" content="A little collection of letters, made with love for you.">
   <title>For my love ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="room" id="room" data-scene="0">
-    <div class="room-glow" aria-hidden="true"></div>
-    <div class="stars" id="stars" aria-hidden="true"></div>
-
+  <main class="room">
+    <div class="room-glow" aria-hidden="true"></div><div class="stars" id="stars" aria-hidden="true"></div>
     <header class="topbar">
-      <button class="quiet-button back-button" id="backButton" type="button" aria-label="Return to the previous letter" hidden>← <span>Previous</span></button>
-      <div class="collection-mark"><span class="mark-heart" aria-hidden="true">♥</span><span>Just for you</span></div>
-      <div class="progress" id="progress" aria-label="Letter 1 of 7"><span id="progressLabel">01 <i>/</i> 07</span><span class="progress-line"><i id="progressFill"></i></span></div>
+      <button class="quiet-button" id="backButton" type="button" aria-label="Return to previous letter" hidden>← <span>Previous</span></button>
+      <div class="collection-mark"><span aria-hidden="true">♥</span> A little collection, for you</div>
+      <div class="progress" id="progress" aria-label="Letter 1 of 7"><span id="progressLabel">01 <i>/</i> 07</span><span class="progress-track"><i id="progressFill"></i></span></div>
     </header>
-
     <section class="stage" id="stage" aria-live="polite" aria-atomic="false"></section>
-
-    <div class="music-dock" id="musicDock" hidden>
-      <button id="musicToggle" class="music-toggle" type="button" aria-label="Pause our song" title="Pause our song">♫ <span>Our song is playing</span></button>
-      <div class="player-well" id="playerWell" aria-label="YouTube music player"></div>
-    </div>
-
-    <footer class="room-footer"><span>Made with all my heart</span><span class="footer-dot">·</span><span>Asgat</span></footer>
+    <aside class="music-dock" id="musicDock" hidden>
+      <button class="music-toggle" id="musicToggle" type="button" aria-label="Play our song">♫ <span>Play our song</span></button>
+      <div class="player-well" id="playerWell" aria-hidden="true"></div>
+    </aside>
+    <footer class="room-footer">Made with all my heart <span>·</span> Asgat</footer>
   </main>
 </body>
 </html>
