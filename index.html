@@ -3,82 +3,203 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff7f5">
-  <title>A little note for you ❤️</title>
+  <meta name="theme-color" content="#fff5f7">
+  <title>For my favorite person ❤️</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #4a2732;
-      --muted: #805c66;
-      --rose: #d65b78;
-      --paper: rgba(255, 255, 255, .88);
+      --ink: #482832;
+      --muted: #805d67;
+      --rose: #ce5472;
+      --rose-dark: #a63d5b;
+      --paper: rgba(255, 255, 255, .92);
     }
     * { box-sizing: border-box; }
     body {
       min-height: 100vh;
       margin: 0;
-      padding: 32px 18px;
+      padding: 24px 16px;
       display: grid;
       place-items: center;
-      overflow-x: hidden;
       color: var(--ink);
-      background: radial-gradient(ellipse at top, #fff 0%, #fff7f5 48%, #f9e4e9 100%);
+      background: radial-gradient(ellipse at top, #fff 0%, #fff6f7 48%, #f8dfe6 100%);
       font-family: Georgia, "Times New Roman", serif;
     }
+    .site { width: min(100%, 760px); }
     .card {
-      width: min(100%, 680px);
-      padding: clamp(28px, 7vw, 58px);
-      border: 1px solid rgba(214, 91, 120, .18);
+      min-height: 520px;
+      padding: clamp(26px, 7vw, 64px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1px solid rgba(206, 84, 114, .18);
       border-radius: 28px;
       background: var(--paper);
       box-shadow: 0 24px 70px rgba(116, 49, 69, .13);
       text-align: center;
-      animation: arrive .8s ease-out both;
+      animation: arrive .45s ease-out both;
     }
     .heart { color: var(--rose); font-size: 2rem; }
     .eyebrow {
       margin: 10px 0 8px;
       color: var(--rose);
-      font: 700 .76rem/1.4 system-ui, sans-serif;
+      font: 700 .75rem/1.5 system-ui, sans-serif;
       letter-spacing: .16em;
       text-transform: uppercase;
     }
-    h1 { margin: 0; font-size: clamp(2.2rem, 8vw, 4rem); font-weight: 500; }
-    .intro { margin: 14px 0 30px; color: var(--muted); font: 1rem/1.6 system-ui, sans-serif; }
-    .message {
-      margin: 18px 0;
-      padding: 22px 24px;
-      border-radius: 18px;
-      background: #fff8f8;
-      text-align: left;
+    h1 { margin: 0 0 16px; font-size: clamp(2.2rem, 8vw, 4rem); font-weight: 500; line-height: 1.08; }
+    h2 { margin: 0 0 18px; color: var(--rose-dark); font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 500; }
+    p, li { font-size: clamp(1.03rem, 2.5vw, 1.16rem); line-height: 1.8; }
+    .lead { max-width: 560px; margin: 0 auto; color: var(--muted); font: 1rem/1.8 system-ui, sans-serif; }
+    .list { max-width: 520px; margin: 0 auto; padding: 0; list-style: none; text-align: left; }
+    .list li { margin: 12px 0; padding: 13px 18px; border-radius: 15px; background: #fff7f8; }
+    .list li::before { content: "♥"; margin-right: 12px; color: var(--rose); }
+    .letter { max-width: 570px; margin: 0 auto; text-align: left; }
+    .letter p { margin: 10px 0; }
+    .signature { margin-top: 20px; color: var(--rose-dark); font-size: 1.3rem; font-style: italic; text-align: center; }
+    .song-link {
+      display: inline-block;
+      align-self: center;
+      margin-top: 18px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--rose);
+      font: 700 1rem system-ui, sans-serif;
+      text-decoration: none;
+      transition: transform .2s, background .2s;
     }
-    .message h2 { margin: 0 0 12px; color: #a94260; font-size: 1.35rem; font-weight: 500; }
-    .message p { margin: 0; font-size: 1.08rem; line-height: 1.8; }
-    .signature { margin-top: 28px; color: #a94260; font-size: 1.3rem; font-style: italic; }
-    .footer { margin-top: 24px; color: var(--muted); font: .83rem/1.5 system-ui, sans-serif; }
-    @keyframes arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; } }
+    .song-link:hover { transform: translateY(-2px); background: var(--rose-dark); }
+    .controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
+    .nav-button {
+      min-width: 112px;
+      padding: 12px 16px;
+      border: 1px solid rgba(166, 61, 91, .2);
+      border-radius: 999px;
+      color: var(--rose-dark);
+      background: #fff;
+      cursor: pointer;
+      font: 700 .95rem system-ui, sans-serif;
+    }
+    .nav-button:hover:not(:disabled) { background: #fff2f5; }
+    .nav-button:disabled { opacity: .4; cursor: not-allowed; }
+    .dots { display: flex; justify-content: center; gap: 9px; }
+    .dot {
+      width: 11px; height: 11px; padding: 0;
+      border: 0; border-radius: 50%;
+      background: #e7bdc8; cursor: pointer;
+    }
+    .dot[aria-current="step"] { background: var(--rose); transform: scale(1.18); }
+    .page-count { margin: 12px 0 0; color: var(--muted); font: .82rem system-ui, sans-serif; text-align: center; }
+    .hint { margin: 10px 0 0; color: var(--muted); font: .8rem system-ui, sans-serif; text-align: center; }
+    [hidden] { display: none !important; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 520px) {
+      .card { min-height: 490px; }
+      .controls { flex-wrap: wrap; }
+      .dots { order: 3; width: 100%; }
+      .nav-button { min-width: 100px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="heart" aria-hidden="true">♥</div>
-    <p class="eyebrow">A little reminder for you</p>
-    <h1>For my favorite person</h1>
-    <p class="intro">Open this whenever you need a smile—or a reminder of how much I believe in you.</p>
-
-    <section class="message" aria-labelledby="exam-title">
-      <h2 id="exam-title">You’ve got this!</h2>
-      <p>My love, I just want you to know that you are an absolute beast and the best of the best. Tomorrow, walk into those exams with confidence—I believe in you completely. You’ve worked hard, and you are more ready than you think. Go show those exams what you’re made of! I’m cheering for you every step of the way. ❤️</p>
+  <main class="site" aria-label="A little love story">
+    <section class="card" id="page-1" aria-labelledby="title-1">
+      <div class="heart" aria-hidden="true">♥</div>
+      <p class="eyebrow">A little something, just for you</p>
+      <h1 id="title-1">For my favorite person</h1>
+      <p class="lead">I made you a tiny place on the internet to remind you how loved, wonderful, and special you are. Take your time—there are a few things I want to tell you. ❤️</p>
     </section>
 
-    <section class="message" aria-labelledby="love-title">
-      <h2 id="love-title">And one more thing…</h2>
-      <p>With you, even the ordinary becomes extraordinary. Every laugh feels warmer, every quiet moment feels safer, and every day feels richer simply because I get to share it with you. You are my favorite person, my comfort, and the most beautiful surprise in my life. Thank you for being you. I love you more than words could ever truly say. ❤️</p>
+    <section class="card" id="page-2" aria-labelledby="title-2" hidden>
+      <p class="eyebrow">Page two · The little things</p>
+      <h2 id="title-2">Things I love about you</h2>
+      <ul class="list">
+        <li>Your beautiful smile and the way it brightens my day.</li>
+        <li>Your kind heart and how much you care about the people you love.</li>
+        <li>Your laugh, your warmth, and all the little ways you make me happy.</li>
+        <li>The way being with you makes even ordinary moments feel special.</li>
+        <li>Simply being you—there's nobody else like you.</li>
+      </ul>
     </section>
 
-    <p class="signature">Always cheering for you,<br>Your biggest fan ❤️</p>
-    <p class="footer">Made with love, just for you.</p>
+    <section class="card" id="page-3" aria-labelledby="title-3" hidden>
+      <p class="eyebrow">Page three · You really are incredible</p>
+      <h2 id="title-3">Why you’re the best</h2>
+      <ul class="list">
+        <li>You keep showing up and giving your best, even when things feel hard.</li>
+        <li>You have a big, beautiful heart and a strength you may not always notice.</li>
+        <li>You make the people around you feel cared for and appreciated.</li>
+        <li>You are one of a kind, and I feel so lucky to have you in my life.</li>
+        <li>And tomorrow, you’re going to be an absolute beast in those exams. I believe in you!</li>
+      </ul>
+    </section>
+
+    <section class="card" id="page-4" aria-labelledby="title-4" hidden>
+      <p class="eyebrow">Page four · From my heart</p>
+      <h2 id="title-4">A letter for you</h2>
+      <div class="letter">
+        <p>My love,</p>
+        <p>With you, even the ordinary becomes extraordinary. Every laugh feels warmer, every quiet moment feels safer, and every day feels richer simply because I get to share it with you.</p>
+        <p>You are my favorite person, my comfort, and the most beautiful surprise in my life. I love the way you care, the way you make me feel seen, and the way you make the world feel brighter.</p>
+        <p>As you take on your exams, remember: you are an absolute beast, you are the best, and I believe in you completely. No matter what, I’m proud of you and I’ll be cheering you on.</p>
+        <p>Thank you for being you. I promise to cherish you, support you, and choose you—today and always.</p>
+        <p class="signature">I love you more than words can say. ❤️</p>
+      </div>
+    </section>
+
+    <section class="card" id="page-5" aria-labelledby="title-5" hidden>
+      <p class="eyebrow">Page five · Press play and think of us</p>
+      <h2 id="title-5">Our song 🎶</h2>
+      <p class="lead">I picked “Ja tebia lublu” because it belongs in our little love story. Tap below to find it on YouTube. ❤️</p>
+      <a class="song-link" href="https://www.youtube.com/results?search_query=Ja+tebia+lublu" target="_blank" rel="noopener noreferrer">Find our song on YouTube ▶</a>
+      <p class="hint">YouTube search results open in a new tab—choose the version that’s our song.</p>
+    </section>
+
+    <nav class="controls" aria-label="Page navigation">
+      <button class="nav-button" id="back" type="button" disabled>← Previous</button>
+      <div class="dots" aria-label="Choose a page">
+        <button class="dot" type="button" aria-label="Page 1" aria-current="step" data-page="0"></button>
+        <button class="dot" type="button" aria-label="Page 2" data-page="1"></button>
+        <button class="dot" type="button" aria-label="Page 3" data-page="2"></button>
+        <button class="dot" type="button" aria-label="Page 4" data-page="3"></button>
+        <button class="dot" type="button" aria-label="Page 5" data-page="4"></button>
+      </div>
+      <button class="nav-button" id="next" type="button">Next →</button>
+    </nav>
+    <p class="page-count" id="page-count" aria-live="polite">Page 1 of 5</p>
   </main>
+  <script>
+    (() => {
+      const pages = Array.from(document.querySelectorAll('.card'));
+      const dots = Array.from(document.querySelectorAll('.dot'));
+      const back = document.getElementById('back');
+      const next = document.getElementById('next');
+      const count = document.getElementById('page-count');
+      let current = 0;
+
+      function showPage(index) {
+        current = Math.max(0, Math.min(index, pages.length - 1));
+        pages.forEach((page, i) => { page.hidden = i !== current; });
+        dots.forEach((dot, i) => {
+          if (i === current) dot.setAttribute('aria-current', 'step');
+          else dot.removeAttribute('aria-current');
+        });
+        back.disabled = current === 0;
+        next.disabled = current === pages.length - 1;
+        count.textContent = `Page ${current + 1} of ${pages.length}`;
+        document.title = `${current + 1}/5 · For my favorite person ❤️`;
+      }
+
+      back.addEventListener('click', () => showPage(current - 1));
+      next.addEventListener('click', () => showPage(current + 1));
+      dots.forEach(dot => dot.addEventListener('click', () => showPage(Number(dot.dataset.page))));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'ArrowRight') showPage(current + 1);
+        if (event.key === 'ArrowLeft') showPage(current - 1);
+      });
+    })();
+  </script>
 </body>
 </html>
