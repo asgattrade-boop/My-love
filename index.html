@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f5">
+  <title>A little note for you ❤️</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #4a2732;
+      --muted: #805c66;
+      --rose: #d65b78;
+      --paper: rgba(255, 255, 255, .88);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 18px;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: radial-gradient(ellipse at top, #fff 0%, #fff7f5 48%, #f9e4e9 100%);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .card {
+      width: min(100%, 680px);
+      padding: clamp(28px, 7vw, 58px);
+      border: 1px solid rgba(214, 91, 120, .18);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: 0 24px 70px rgba(116, 49, 69, .13);
+      text-align: center;
+      animation: arrive .8s ease-out both;
+    }
+    .heart { color: var(--rose); font-size: 2rem; }
+    .eyebrow {
+      margin: 10px 0 8px;
+      color: var(--rose);
+      font: 700 .76rem/1.4 system-ui, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(2.2rem, 8vw, 4rem); font-weight: 500; }
+    .intro { margin: 14px 0 30px; color: var(--muted); font: 1rem/1.6 system-ui, sans-serif; }
+    .message {
+      margin: 18px 0;
+      padding: 22px 24px;
+      border-radius: 18px;
+      background: #fff8f8;
+      text-align: left;
+    }
+    .message h2 { margin: 0 0 12px; color: #a94260; font-size: 1.35rem; font-weight: 500; }
+    .message p { margin: 0; font-size: 1.08rem; line-height: 1.8; }
+    .signature { margin-top: 28px; color: #a94260; font-size: 1.3rem; font-style: italic; }
+    .footer { margin-top: 24px; color: var(--muted); font: .83rem/1.5 system-ui, sans-serif; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="heart" aria-hidden="true">♥</div>
+    <p class="eyebrow">A little reminder for you</p>
+    <h1>For my favorite person</h1>
+    <p class="intro">Open this whenever you need a smile—or a reminder of how much I believe in you.</p>
+
+    <section class="message" aria-labelledby="exam-title">
+      <h2 id="exam-title">You’ve got this!</h2>
+      <p>My love, I just want you to know that you are an absolute beast and the best of the best. Tomorrow, walk into those exams with confidence—I believe in you completely. You’ve worked hard, and you are more ready than you think. Go show those exams what you’re made of! I’m cheering for you every step of the way. ❤️</p>
+    </section>
+
+    <section class="message" aria-labelledby="love-title">
+      <h2 id="love-title">And one more thing…</h2>
+      <p>With you, even the ordinary becomes extraordinary. Every laugh feels warmer, every quiet moment feels safer, and every day feels richer simply because I get to share it with you. You are my favorite person, my comfort, and the most beautiful surprise in my life. Thank you for being you. I love you more than words could ever truly say. ❤️</p>
+    </section>
+
+    <p class="signature">Always cheering for you,<br>Your biggest fan ❤️</p>
+    <p class="footer">Made with love, just for you.</p>
+  </main>
+</body>
+</html>
